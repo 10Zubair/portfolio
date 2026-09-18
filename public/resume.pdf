@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1633 >>
+stream
+BT /F2 26 Tf 56 780 Td (Jerry) Tj ET
+BT /F1 13 Tf 56 746 Td (Full-Stack Developer) Tj ET
+BT /F1 10 Tf 56 728 Td (hello@jerry.dev  ·  jerry.dev  ·  Remote \(UTC+5\)) Tj ET
+BT /F2 12 Tf 56 698 Td (EXPERIENCE) Tj ET
+BT /F2 11 Tf 56 676 Td (Senior Full-Stack Engineer  Smodin \(2024  Present, Remote\)) Tj ET
+BT /F1 10 Tf 56 660 Td (Own the Chrome extension bringing AI detection and humanization into) Tj ET
+BT /F1 10 Tf 56 647 Td (Google Docs, Notion, and Gmail. Led the Next.js marketing-site migration) Tj ET
+BT /F1 10 Tf 56 634 Td (with full i18n. Designed the public NestJS API consumed via RapidAPI.) Tj ET
+BT /F2 11 Tf 56 614 Td (Full-Stack Engineer  Smodin \(2022  2024, Remote\)) Tj ET
+BT /F1 10 Tf 56 598 Td (Built the authenticated writer and AI-detection web app in React.) Tj ET
+BT /F1 10 Tf 56 585 Td (Cut p95 gateway latency from 800ms to 120ms with Redis caching.) Tj ET
+BT /F1 10 Tf 56 572 Td (Introduced TypeScript strict mode and Zod validation across services.) Tj ET
+BT /F2 11 Tf 56 552 Td (Full-Stack Developer  Freelance \(2019  2022, Remote\)) Tj ET
+BT /F1 10 Tf 56 536 Td (Delivered 20+ client projects end-to-end on React and Node, from) Tj ET
+BT /F1 10 Tf 56 523 Td (scoping and design handoff through deployment and support.) Tj ET
+BT /F2 12 Tf 56 499 Td (SKILLS) Tj ET
+BT /F1 10 Tf 56 477 Td (TypeScript · React · Next.js · Tailwind CSS · Node.js · NestJS) Tj ET
+BT /F1 10 Tf 56 464 Td (PostgreSQL · Redis · GraphQL · Prisma · Docker · AWS · Vercel) Tj ET
+BT /F2 12 Tf 56 440 Td (CONTACT) Tj ET
+BT /F1 10 Tf 56 418 Td (hello@jerry.dev  usually responds within a day.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2081
+%%EOF
