@@ -35,7 +35,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
         name: "Consumer Social Analytics SaaS: FollowOtter, FollowSpy, Recent Follow",
         period: "2026",
         points: [
-          "Took FollowOtter from a fork of FollowSpy to a live production launch in about one week, then moved both onto one shared codebase.",
+          "Launched FollowOtter, built on the FollowSpy codebase, to live production in about one week, then moved both products onto one shared codebase.",
           "Built the payment and conversion path: PaymentKit checkout, webhook retries, ad landing pages, Google Ads and Whop conversions.",
           "Launched the Spanish version of FollowOtter, fixing 20+ QA bugs, and added purchase analytics by language.",
         ],
