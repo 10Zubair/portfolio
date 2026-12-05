@@ -108,14 +108,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "Several closely related consumer products each needed checkout, conversions, email and admin tooling, and duplicating that per product would not scale.",
     built: [
-      "Took FollowOtter from a fork of FollowSpy to a live production launch (rebrand, production Supabase setup, secrets, first deploy), then moved it onto the FollowSpy backend so both share one codebase.",
+      "Launched FollowOtter, built on the FollowSpy codebase, to live production (rebrand, production Supabase setup, secrets, first deploy), then moved it onto the FollowSpy backend so both share one codebase.",
       "The payment and conversion path: PaymentKit checkout inside results pages, purchase webhook retries, ad landing pages, Google Ads conversion tracking and server-side Whop conversions.",
       "A reworked shared Supabase Edge Functions backend (Deno, TypeScript, PostgreSQL) with per-product purchase hooks, email, Customer.io, alerts and webhooks, one admin panel for every product, and access isolated between products.",
       "Sentry error tracking on Edge Functions, plus a GitHub Actions workflow that deploys any labelled pull request to staging and verifies the update.",
       "SEO static pre-rendering for Recent Follow with Puppeteer in Docker, deployed by GitHub Actions to staging and production.",
     ],
     outcomes: [
-      { value: "~1 wk", label: "from fork to FollowOtter's live production launch" },
+      { value: "~1 wk", label: "to take FollowOtter live in production" },
       {
         value: "20+",
         label:
