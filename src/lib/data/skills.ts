@@ -1,47 +1,92 @@
-import {
-  SiDocker,
-  SiGit,
-  SiGraphql,
-  SiJest,
-  SiMui,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPostgresql,
-  SiPrisma,
-  SiReact,
-  SiRedis,
-  SiTailwindcss,
-  SiTypescript,
-  SiVercel,
-} from "react-icons/si";
-import { VscVscode } from "react-icons/vsc";
-import { FaAws, FaFigma } from "react-icons/fa6";
+import type { SkillGroup } from "@/types";
 
-import type { Skill } from "@/types";
-
-export const SKILLS: Skill[] = [
-  // Frontend
-  { name: "TypeScript", category: "Frontend", icon: SiTypescript },
-  { name: "React", category: "Frontend", icon: SiReact },
-  { name: "Next.js", category: "Frontend", icon: SiNextdotjs },
-  { name: "Tailwind CSS", category: "Frontend", icon: SiTailwindcss },
-  { name: "MUI", category: "Frontend", icon: SiMui },
-
-  // Backend
-  { name: "Node.js", category: "Backend", icon: SiNodedotjs },
-  { name: "PostgreSQL", category: "Backend", icon: SiPostgresql },
-  { name: "Redis", category: "Backend", icon: SiRedis },
-  { name: "GraphQL", category: "Backend", icon: SiGraphql },
-  { name: "Prisma", category: "Backend", icon: SiPrisma },
-
-  // DevOps
-  { name: "Docker", category: "DevOps", icon: SiDocker },
-  { name: "AWS", category: "DevOps", icon: FaAws },
-  { name: "Vercel", category: "DevOps", icon: SiVercel },
-
-  // Tools
-  { name: "Git", category: "Tools", icon: SiGit },
-  { name: "Figma", category: "Tools", icon: FaFigma },
-  { name: "VS Code", category: "Tools", icon: VscVscode },
-  { name: "Jest", category: "Tools", icon: SiJest },
+/** Mirrors the resume's Technical Skills section exactly. */
+export const SKILL_GROUPS: SkillGroup[] = [
+  { category: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "SQL"] },
+  {
+    category: "Frontend",
+    items: [
+      "React",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Chrome Extensions (Manifest V3)",
+    ],
+  },
+  {
+    category: "Backend",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "Hono",
+      "REST APIs",
+      "GraphQL",
+      "Microservices",
+      "Supabase Edge Functions (Deno)",
+    ],
+  },
+  {
+    category: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Supabase", "Firebase", "Firestore", "Redis"],
+  },
+  {
+    category: "Payments & Billing",
+    highlight: true,
+    items: [
+      "Stripe (3D Secure)",
+      "Chargebee",
+      "PaymentKit",
+      "PayPal",
+      "Whop",
+      "Subscription lifecycle",
+      "Webhooks",
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: [
+      "GCP (Cloud Run, Cloud Functions, Cloud Build)",
+      "AWS (S3, Lambda, RDS)",
+      "Cloudflare Workers",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "CI/CD",
+    ],
+  },
+  {
+    category: "AI & Integrations",
+    highlight: true,
+    items: [
+      "Claude API",
+      "DeepL",
+      "AI translation post-editing",
+      "Customer.io",
+      "Google Ads conversion tracking",
+    ],
+  },
+  {
+    category: "Testing & Monitoring",
+    items: [
+      "Jest",
+      "Vitest",
+      "Playwright",
+      "Cypress",
+      "Sentry",
+      "Grafana",
+      "UptimeRobot",
+      "Cloudflare Analytics Engine",
+    ],
+  },
+  {
+    category: "Security",
+    items: ["TOTP two-factor authentication", "OAuth", "CSRF protection", "API security"],
+  },
+  {
+    category: "Practices",
+    items: ["Git", "GitHub", "Bitbucket", "Agile and Scrum", "Code review", "Mentoring"],
+  },
 ];

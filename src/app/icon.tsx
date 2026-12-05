@@ -14,15 +14,15 @@ export default function Icon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(135deg, #2563eb, #1e40af)",
-        borderRadius: "8px",
+        background: "linear-gradient(135deg, #2563eb, #7c3aed)",
+        borderRadius: "7px",
         color: "#ffffff",
-        fontSize: "20px",
-        fontWeight: 800,
+        fontSize: "15px",
+        fontWeight: 700,
         fontFamily: "sans-serif",
       }}
     >
-      {SITE.name[0]}
+      {SITE.initials}
     </div>,
     size,
   );

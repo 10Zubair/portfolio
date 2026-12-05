@@ -1,6 +1,6 @@
-# Jerry
+# Muhammad Zubair — Portfolio
 
-A professional Next.js + TypeScript starter.
+A personal site built with Next.js and TypeScript.
 
 ## Stack
 

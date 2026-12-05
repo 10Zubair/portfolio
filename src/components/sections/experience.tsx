@@ -1,57 +1,67 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-
-import { SectionWrapper } from "@/components/ui/section-wrapper";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { EXPERIENCE } from "@/lib/data/experience";
 
 export function Experience() {
-  const reduce = useReducedMotion();
-
   return (
-    <SectionWrapper
-      id="experience"
-      eyebrow="Experience"
-      title="Where I've worked."
-      containerClassName="max-w-5xl"
-    >
-      <ol className="relative flex flex-col gap-6 border-l border-white/10 pl-6">
-        {EXPERIENCE.map((job, i) => (
-          <motion.li
-            key={`${job.company}-${job.start}`}
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-            className="relative"
-          >
-            <span
-              aria-hidden
-              className="border-accent absolute top-2 -left-[31px] size-3 rounded-full border-2 bg-[var(--color-navy)]"
-            />
-            <article className="shadow-card rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-heading text-foreground text-xl font-bold">{job.role}</h3>
-                <span className="text-accent-alt text-xs font-medium tracking-[0.15em] uppercase">
-                  {job.start} — {job.end}
-                </span>
+    <section id="experience" className="border-border scroll-mt-20 border-t">
+      <div className="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+        <SectionHeading
+          index="02"
+          eyebrow="Experience"
+          title="Five years at Devsloop Tech"
+          description="From MERN microservices for a US property platform to owning billing for a 1M+ user AI product and building a localization platform alone."
+        />
+
+        <ol className="mt-16 space-y-16">
+          {EXPERIENCE.map((entry) => (
+            <li
+              key={`${entry.role}-${entry.start}`}
+              className="grid gap-6 lg:grid-cols-[14rem_1fr] lg:gap-12"
+            >
+              <Reveal className="lg:sticky lg:top-28 lg:self-start">
+                <p className="label-mono text-brand">
+                  {entry.start} – {entry.end}
+                </p>
+                <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em]">{entry.role}</h3>
+                <p className="text-text-muted mt-1 text-sm">{entry.company}</p>
+                <p className="text-text-subtle mt-0.5 text-sm">{entry.location}</p>
+              </Reveal>
+
+              <div>
+                {entry.summary ? (
+                  <Reveal>
+                    <p className="text-text mb-8 max-w-[62ch] leading-relaxed">{entry.summary}</p>
+                  </Reveal>
+                ) : null}
+
+                <ol className="border-border space-y-10 border-l">
+                  {entry.engagements.map((eng, i) => (
+                    <Reveal as="li" key={eng.name} delay={i * 40} className="relative pl-6 sm:pl-8">
+                      <span
+                        aria-hidden
+                        className="bg-bg border-text-subtle absolute top-1.5 -left-[5px] size-[9px] rounded-full border"
+                      />
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                        <h4 className="font-medium">{eng.name}</h4>
+                        <p className="text-text-subtle font-mono text-xs">{eng.period}</p>
+                      </div>
+                      <ul className="text-text-muted mt-4 max-w-[68ch] space-y-2.5 text-[0.9375rem] leading-relaxed">
+                        {eng.points.map((point) => (
+                          <li key={point} className="flex gap-3">
+                            <span aria-hidden className="bg-border mt-[0.7em] h-px w-3 shrink-0" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </Reveal>
+                  ))}
+                </ol>
               </div>
-              <p className="text-muted-foreground mt-1 text-sm font-medium">
-                {job.company}
-                {job.location ? ` · ${job.location}` : null}
-              </p>
-              <ul className="text-muted-foreground mt-4 flex flex-col gap-2 text-sm leading-relaxed">
-                {job.achievements.map((a) => (
-                  <li key={a} className="flex gap-2">
-                    <span aria-hidden className="bg-accent mt-2 size-1.5 shrink-0 rounded-full" />
-                    <span>{a}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </motion.li>
-        ))}
-      </ol>
-    </SectionWrapper>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }

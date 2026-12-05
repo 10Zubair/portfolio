@@ -1,53 +1,31 @@
-import { BarChart3, ScanSearch, ShoppingBag, Sparkles } from "lucide-react";
-
-import { GITHUB_HANDLE } from "@/lib/constants";
 import type { Project } from "@/types";
-
-const repo = (name: string) => `https://github.com/${GITHUB_HANDLE}/${name}`;
 
 export const PROJECTS: Project[] = [
   {
-    slug: "sentinel-extension",
-    title: "Sentinel — AI Detection in the Browser",
+    slug: "cover-letter-humanizer",
+    title: "Cover Letter Humanizer",
+    tag: "Full Stack",
     description:
-      "A Chrome extension that flags AI-generated text inline inside Google Docs, Notion, and Gmail, and rewrites it into natural prose with one click. Sentence-level highlighting runs on a streaming API without blocking the editor.",
-    tags: ["Plasmo", "React", "Chrome MV3"],
-    category: "Browser Extension",
-    icon: ScanSearch,
-    accent: { from: "#f59e0b", via: "#b45309", to: "#0a1628" },
-    repoUrl: repo("sentinel"),
+      "Admin analytics dashboard for Cover Letter Humanizer with KPI cards, a conversion funnel and usage insights.",
+    image: "/projects/cover-letter-humanizer.png",
+    href: "https://smodin.dev/cover-letter-humanizer",
   },
   {
-    slug: "atlas-analytics",
-    title: "Atlas — Self-serve Analytics",
+    slug: "ai-mock-interview",
+    title: "AI Mock Interview",
+    tag: "Frontend",
     description:
-      "A dashboard that lets customers explore funnels and cohorts without filing support tickets. Query results stream into virtualized tables; cut support volume 60% in the first quarter after launch.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL"],
-    category: "SaaS Dashboard",
-    icon: BarChart3,
-    accent: { from: "#2563eb", via: "#1e40af", to: "#0a1628" },
-    repoUrl: repo("atlas"),
+      "Interactive mock interview platform with real-time feedback and performance analytics.",
+    image: "/projects/ai-mock-interview.png",
+    // TODO: add the live URL — the card omits the link until then
   },
   {
-    slug: "loop-commerce",
-    title: "Loop — Headless Commerce",
+    slug: "punctuality-points",
+    title: "Punctuality Points Backend",
+    tag: "Full Stack",
     description:
-      "Real-time inventory, sub-second checkout, and a CMS the marketing team actually enjoys using. Redis-backed cart sessions and optimistic UI keep the storefront feeling instant under load.",
-    tags: ["React", "Node.js", "Redis"],
-    category: "E-commerce",
-    icon: ShoppingBag,
-    accent: { from: "#a855f7", via: "#6d28d9", to: "#0a1628" },
-    repoUrl: repo("loop"),
-  },
-  {
-    slug: "drift-copilot",
-    title: "Drift — AI Writing Co-pilot",
-    description:
-      "Streaming completions, reusable prompt templates, and an editor that feels native rather than bolted-on. Built end-to-end — model gateway, token accounting, and UI — in a focused six-week sprint.",
-    tags: ["Tailwind", "tRPC", "Prisma"],
-    category: "AI Product",
-    icon: Sparkles,
-    accent: { from: "#10b981", via: "#0d9488", to: "#0a1628" },
-    repoUrl: repo("drift"),
+      "NestJS backend with PostgreSQL, custom decorators, JWT auth and a clean API architecture.",
+    image: "/projects/punctuality-points.png",
+    // TODO: add the live URL — the card omits the link until then
   },
 ];
