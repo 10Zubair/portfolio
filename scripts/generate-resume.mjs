@@ -1,89 +1,103 @@
 /**
- * Generates public/resume.pdf from the same data that drives the site,
- * with zero dependencies (hand-built PDF objects).
+ * Renders the /cv route to two PDFs with headless Chromium:
  *
- * Run: node scripts/generate-resume.mjs
+ *   public/resume.pdf        dark, matching the site   (screen media)
+ *   public/resume-print.pdf  light, ink-friendly       (print media)
+ *
+ * Chromium renders with print media by default, so the light variant falls
+ * straight out of the `@media print` block in globals.css — the same output a
+ * recruiter gets pressing Cmd+P on /cv. The dark one has to opt back into
+ * screen media explicitly.
+ *
+ * The CV is a real page reading the same data modules as the site, so neither
+ * PDF can drift from what a recruiter sees on the web.
+ *
+ * Requires a production build first — `npm run build && npm run resume`.
+ * One-time setup: `npx playwright install chromium`.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir } from "node:fs/promises";
+import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { chromium } from "playwright";
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT_DARK = join(ROOT, "public", "resume.pdf");
+const OUT_LIGHT = join(ROOT, "public", "resume-print.pdf");
 
-const NAME = "Jerry";
-const ROLE = "Full-Stack Developer";
-const EMAIL = "hello@jerry.dev";
-const SITE_URL = "jerry.dev";
-
-const LINES = [
-  { text: NAME, size: 26, bold: true, gap: 34 },
-  { text: ROLE, size: 13, bold: false, gap: 18 },
-  { text: `${EMAIL}  ·  ${SITE_URL}  ·  Remote (UTC+5)`, size: 10, bold: false, gap: 30 },
-
-  { text: "EXPERIENCE", size: 12, bold: true, gap: 22 },
-  { text: "Senior Full-Stack Engineer — Smodin (2024 – Present, Remote)", size: 11, bold: true, gap: 16 },
-  { text: "Own the Chrome extension bringing AI detection and humanization into", size: 10, bold: false, gap: 13 },
-  { text: "Google Docs, Notion, and Gmail. Led the Next.js marketing-site migration", size: 10, bold: false, gap: 13 },
-  { text: "with full i18n. Designed the public NestJS API consumed via RapidAPI.", size: 10, bold: false, gap: 20 },
-
-  { text: "Full-Stack Engineer — Smodin (2022 – 2024, Remote)", size: 11, bold: true, gap: 16 },
-  { text: "Built the authenticated writer and AI-detection web app in React.", size: 10, bold: false, gap: 13 },
-  { text: "Cut p95 gateway latency from 800ms to 120ms with Redis caching.", size: 10, bold: false, gap: 13 },
-  { text: "Introduced TypeScript strict mode and Zod validation across services.", size: 10, bold: false, gap: 20 },
-
-  { text: "Full-Stack Developer — Freelance (2019 – 2022, Remote)", size: 11, bold: true, gap: 16 },
-  { text: "Delivered 20+ client projects end-to-end on React and Node, from", size: 10, bold: false, gap: 13 },
-  { text: "scoping and design handoff through deployment and support.", size: 10, bold: false, gap: 24 },
-
-  { text: "SKILLS", size: 12, bold: true, gap: 22 },
-  { text: "TypeScript · React · Next.js · Tailwind CSS · Node.js · NestJS", size: 10, bold: false, gap: 13 },
-  { text: "PostgreSQL · Redis · GraphQL · Prisma · Docker · AWS · Vercel", size: 10, bold: false, gap: 24 },
-
-  { text: "CONTACT", size: 12, bold: true, gap: 22 },
-  { text: `${EMAIL} — usually responds within a day.`, size: 10, bold: false, gap: 13 },
-];
-
-const escapePdfText = (s) => s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-
-function buildContentStream() {
-  let y = 780;
-  const parts = [];
-  for (const line of LINES) {
-    const font = line.bold ? "/F2" : "/F1";
-    parts.push(`BT ${font} ${line.size} Tf 56 ${y} Td (${escapePdfText(line.text)}) Tj ET`);
-    y -= line.gap;
-  }
-  return parts.join("\n");
+if (!existsSync(join(ROOT, ".next"))) {
+  console.error("No .next build found. Run `npm run build` first.");
+  process.exit(1);
 }
 
-function buildPdf() {
-  const content = buildContentStream();
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
-    `<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`,
-  ];
-
-  let pdf = "%PDF-1.4\n";
-  const offsets = [];
-  objects.forEach((body, i) => {
-    offsets.push(Buffer.byteLength(pdf));
-    pdf += `${i + 1} 0 obj\n${body}\nendobj\n`;
+/** Ask the OS for a port nothing is using, so this never clashes with a dev server. */
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const srv = createServer();
+    srv.on("error", reject);
+    srv.listen(0, "127.0.0.1", () => {
+      const { port } = srv.address();
+      srv.close(() => resolve(port));
+    });
   });
-
-  const xrefStart = Buffer.byteLength(pdf);
-  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  for (const off of offsets) {
-    pdf += `${String(off).padStart(10, "0")} 00000 n \n`;
-  }
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
-  return Buffer.from(pdf, "latin1");
 }
 
-const outPath = join(ROOT, "public", "resume.pdf");
-mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, buildPdf());
-console.log(`Wrote ${outPath}`);
+async function waitForServer(url, timeoutMs = 60_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch {
+      // not listening yet
+    }
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  throw new Error(`Server did not become ready at ${url}`);
+}
+
+const port = await freePort();
+const origin = `http://127.0.0.1:${port}`;
+
+const server = spawn("npx", ["next", "start", "-p", String(port)], {
+  cwd: ROOT,
+  stdio: ["ignore", "ignore", "inherit"],
+});
+
+let browser;
+try {
+  await waitForServer(`${origin}/cv`);
+
+  browser = await chromium.launch();
+  // The site follows the OS theme, chosen at load time, so set dark before
+  // navigating. The print variant overrides every token via `@media print`.
+  const page = await browser.newPage({ colorScheme: "dark" });
+  await page.goto(`${origin}/cv`, { waitUntil: "networkidle" });
+
+  await mkdir(dirname(OUT_DARK), { recursive: true });
+
+  const render = (path) =>
+    page.pdf({
+      path,
+      format: "A4",
+      // Both variants rely on background fills, so this is never optional.
+      printBackground: true,
+      margin: { top: "0", right: "0", bottom: "0", left: "0" },
+    });
+
+  // Dark: force screen media so the `@media print` overrides stay inert.
+  await page.emulateMedia({ media: "screen" });
+  await render(OUT_DARK);
+  console.log(`Wrote ${OUT_DARK}`);
+
+  // Light: print media, which is Chromium's default for page.pdf().
+  await page.emulateMedia({ media: "print" });
+  await render(OUT_LIGHT);
+  console.log(`Wrote ${OUT_LIGHT}`);
+} finally {
+  await browser?.close();
+  server.kill();
+}

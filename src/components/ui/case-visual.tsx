@@ -1,0 +1,141 @@
+import { Fragment, type CSSProperties } from "react";
+
+import { Reveal } from "@/components/ui/reveal";
+
+import { cn } from "@/lib/utils";
+import type { CaseVisualKind } from "@/types";
+
+/**
+ * A code-drawn schematic standing in for screenshots: the shape of the
+ * system, drawn with the same tokens as the rest of the page. Every label
+ * names something the resume describes.
+ */
+interface Node {
+  label: string;
+  note?: string;
+  accent?: boolean;
+}
+
+interface Diagram {
+  summary: string;
+  /** Rows of nodes, connected top to bottom. Nodes in one row sit side by side. */
+  rows: Node[][];
+}
+
+const DIAGRAMS: Record<CaseVisualKind, Diagram> = {
+  proxy: {
+    summary:
+      "Request flow: a visitor hits the Cloudflare Worker edge proxy, which serves translated pages from translation memory, refined by the Claude API, falling back to the origin site.",
+    rows: [
+      [{ label: "Visitor", note: "language switcher" }],
+      [{ label: "Edge proxy", note: "Cloudflare Workers", accent: true }],
+      [
+        { label: "Translation memory", note: "PostgreSQL" },
+        { label: "AI refinement", note: "Claude API" },
+      ],
+      [{ label: "Origin site", note: "fallback routing" }],
+    ],
+  },
+  billing: {
+    summary:
+      "Payment flow: checkout runs Stripe 3D Secure, billing is handled by Chargebee and PaymentKit, and accounts are written to Firestore and MongoDB.",
+    rows: [
+      [{ label: "Checkout", note: "identity check" }],
+      [{ label: "Stripe 3D Secure", accent: true }],
+      [
+        { label: "Chargebee", note: "subscriptions" },
+        { label: "PaymentKit", note: "credits" },
+      ],
+      [{ label: "Accounts", note: "Firestore · MongoDB" }],
+    ],
+  },
+  "shared-backend": {
+    summary:
+      "Architecture: FollowOtter, FollowSpy and Recent Follow share one Supabase Edge Functions backend with per-product purchase hooks and one admin panel.",
+    rows: [
+      [{ label: "FollowOtter" }, { label: "FollowSpy" }, { label: "Recent Follow" }],
+      [{ label: "Shared Edge Functions", note: "Deno · TypeScript", accent: true }],
+      [
+        { label: "PostgreSQL", note: "isolated per product" },
+        { label: "Admin panel", note: "every product" },
+      ],
+    ],
+  },
+  extension: {
+    summary:
+      "Extension: AI detection and rewriting from Smodin reach Google Docs, Notion, Gmail and Sheets through a Manifest V3 side panel.",
+    rows: [
+      [{ label: "Docs" }, { label: "Notion" }, { label: "Gmail" }, { label: "Sheets" }],
+      [{ label: "Side panel", note: "Manifest V3 · shortcuts", accent: true }],
+      [{ label: "AI detection & rewriting", note: "Smodin" }],
+    ],
+  },
+};
+
+export function CaseVisual({ kind, className }: { kind: CaseVisualKind; className?: string }) {
+  const diagram = DIAGRAMS[kind];
+
+  // Each row and each connector is one step of the entrance sequence.
+  return (
+    <Reveal
+      as="figure"
+      role="img"
+      aria-label={diagram.summary}
+      className={cn(
+        "cv border-border bg-bg-elev relative overflow-hidden rounded-2xl border p-6 sm:p-8",
+        className,
+      )}
+    >
+      <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
+      <div aria-hidden className="relative flex flex-col items-center">
+        {diagram.rows.map((row, i) => (
+          <Fragment key={i}>
+            {i > 0 ? <Connector step={i * 2 - 1} /> : null}
+            <div
+              className="cv-step flex w-full flex-wrap justify-center gap-2 sm:gap-3"
+              style={{ "--step": i * 2 } as CSSProperties}
+            >
+              {row.map((node) => (
+                <NodeBox key={node.label} node={node} />
+              ))}
+            </div>
+          </Fragment>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
+
+function NodeBox({ node }: { node: Node }) {
+  return (
+    <div
+      className={cn(
+        "min-w-0 rounded-lg border px-3 py-2 text-center transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5",
+        node.accent
+          ? "cv-accent border-brand/50 bg-brand/10 shadow-brand/40 hover:border-brand shadow-[0_0_24px_-8px]"
+          : "border-border bg-surface hover:border-text-subtle/60 hover:shadow-text/30 hover:shadow-[0_6px_16px_-10px]",
+      )}
+    >
+      <p className={cn("text-sm font-medium", node.accent ? "text-brand" : "text-text")}>
+        {node.label}
+      </p>
+      {node.note ? (
+        <p className="text-text-subtle mt-0.5 font-mono text-[0.6875rem]">{node.note}</p>
+      ) : null}
+    </div>
+  );
+}
+
+/** A line that draws itself in, then carries a looping "data" dot downward. */
+function Connector({ step }: { step: number }) {
+  return (
+    <div
+      className="cv-step cv-connector relative flex h-7 flex-col items-center"
+      style={{ "--step": step } as CSSProperties}
+    >
+      <span className="cv-line bg-text-subtle/50 w-px flex-1" />
+      <span className="border-t-text-subtle/70 size-0 border-x-4 border-t-[5px] border-x-transparent" />
+      <span className="cv-dot bg-brand absolute top-0 left-1/2 -ml-[2.5px] size-[5px] rounded-full" />
+    </div>
+  );
+}
