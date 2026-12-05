@@ -107,7 +107,7 @@ export function ThemeToggle({
             onClick={(e) => choose(value, e.currentTarget)}
             className={cn(
               "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full transition-colors duration-200",
-              showLabels ? "min-h-11 flex-1 px-4 text-sm" : "size-9",
+              showLabels ? "min-h-11 flex-1 px-4 text-sm" : "size-11 pointer-fine:size-9",
               checked ? "bg-surface text-text" : "text-text-subtle hover:text-text",
             )}
           >

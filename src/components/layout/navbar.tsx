@@ -52,10 +52,10 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="group flex min-h-11 items-center gap-2.5"
+          className="group flex min-h-11 min-w-11 items-center gap-2.5"
           aria-label={`${SITE.name}, home`}
         >
-          <span className="border-border bg-bg-elev group-hover:border-brand/60 grid size-8 place-items-center rounded-md border font-mono text-[0.6875rem] font-semibold tracking-tight transition-colors">
+          <span className="border-border bg-bg-elev group-hover:border-brand/60 grid size-9 place-items-center rounded-md border font-mono text-xs font-semibold tracking-tight transition-colors">
             {SITE.initials}
           </span>
           <span className="hidden text-sm font-medium sm:inline">{SITE.name}</span>
@@ -93,7 +93,7 @@ export function Navbar() {
           <a
             href={SITE.resumePath}
             download={SITE.resumeFileName}
-            className="border-border hover:border-text-subtle bg-bg-elev inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors"
+            className="border-border hover:border-text-subtle bg-bg-elev inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors"
           >
             <ArrowDownToLine aria-hidden className="size-4" />
             Resume
