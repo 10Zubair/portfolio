@@ -47,25 +47,25 @@ export function Hero() {
         </div>
 
         <dl className="text-text-subtle mt-14 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs">
-          <div className="flex items-center gap-2">
+          <div className="flex items-start gap-2">
             <dt className="sr-only">Location</dt>
-            <Icon name="pin" className="size-3.5" />
+            <Icon name="pin" className="mt-px size-3.5 shrink-0" />
             <dd>{SITE.location}</dd>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-start gap-2">
             <dt className="sr-only">Time zone</dt>
-            <Clock aria-hidden className="size-3.5" />
+            <Clock aria-hidden className="mt-px size-3.5 shrink-0" />
             <dd>{SITE.timezone}</dd>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-start gap-2">
             <dt className="sr-only">GitHub</dt>
-            <Icon name="github" className="size-3.5" />
+            <Icon name="github" className="mt-px size-3.5 shrink-0" />
             <dd>
               <a
                 href={`https://github.com/${GITHUB_HANDLE}`}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-text underline-offset-4 transition-colors hover:underline"
+                className="hover:text-text -my-3.5 inline-block py-3.5 underline-offset-4 transition-colors hover:underline"
               >
                 github.com/{GITHUB_HANDLE}
               </a>
