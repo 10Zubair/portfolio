@@ -5,8 +5,6 @@ export const GITHUB_HANDLE = "10Zubair";
 /**
  * Every claim here comes from the resume. Do not add metrics or technologies
  * that are not on it.
- *
- * TODO: `domain` is where this will actually be hosted.
  */
 export const SITE = {
   name: "Muhammad Zubair Akhtar",
@@ -16,7 +14,7 @@ export const SITE = {
   location: "Gujranwala, Pakistan",
   email: "m.zubair4325@gmail.com",
   phone: "+92 315 4325105",
-  domain: "https://muhammadzubair.dev", // TODO: real domain
+  domain: "https://mzubair-delta.vercel.app",
   /** The CV every download button serves (public/Muhammad_Zubair_Akhtar_Resume.pdf). */
   resumePath: "/Muhammad_Zubair_Akhtar_Resume.pdf",
   /** File name the browser saves it under. */
