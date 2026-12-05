@@ -1,84 +1,102 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowDownToLine, Menu, X } from "lucide-react";
 
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const SECTION_IDS = NAV_LINKS.map((l) => l.id);
+// "hero" is observed too, so no link is highlighted at the top of the page.
+const SECTION_IDS = ["hero", ...NAV_LINKS.map((l) => l.id)];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const close = () => setOpen(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Off the homepage, section links point back to it.
+  const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b border-white/10 backdrop-blur-md",
-        "bg-[rgba(10,22,40,0.55)]",
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        scrolled || open
+          ? "border-border bg-bg/80 backdrop-blur-md"
+          : "border-transparent bg-transparent",
       )}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6"
       >
-        <a
-          href="#hero"
-          className="font-heading cursor-pointer text-xl font-extrabold tracking-tight"
-          aria-label={`${SITE.name} — home`}
+        <Link
+          href="/"
+          className="group flex min-h-11 items-center gap-2.5"
+          aria-label={`${SITE.name}, home`}
         >
-          <span className="text-foreground">{SITE.name}</span>
-          <span className="text-accent-alt">.</span>
-        </a>
+          <span className="border-border bg-bg-elev group-hover:border-brand/60 grid size-8 place-items-center rounded-md border font-mono text-[0.6875rem] font-semibold tracking-tight transition-colors">
+            {SITE.initials}
+          </span>
+          <span className="hidden text-sm font-medium sm:inline">{SITE.name}</span>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => {
-            const isActive = active === link.id;
+            const isActive = onHome && active === link.id;
             return (
               <li key={link.id}>
                 <a
-                  href={link.href}
-                  aria-current={isActive ? "true" : undefined}
+                  href={hrefFor(link.href)}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative inline-flex cursor-pointer items-center px-3 py-2 text-sm transition-colors",
-                    isActive
-                      ? "font-semibold text-white"
-                      : "text-muted-foreground hover:text-foreground font-medium",
+                    "relative flex min-h-11 items-center px-3 text-sm transition-colors",
+                    isActive ? "text-text" : "text-text-muted hover:text-text",
                   )}
                 >
-                  <span className="relative">
-                    {link.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="bg-accent absolute right-0 -bottom-1.5 left-0 h-[3px] rounded-full"
-                        style={{
-                          boxShadow: "0 0 10px rgba(37,99,235,0.6)",
-                        }}
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
+                  {link.label}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "bg-brand absolute inset-x-3 bottom-2 h-px origin-left transition-transform duration-200",
+                      isActive ? "scale-x-100" : "scale-x-0",
                     )}
-                  </span>
+                  />
                 </a>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <ThemeToggle className="hidden md:inline-flex" />
           <a
-            href="#contact"
-            className={cn(
-              "bg-accent hidden cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white md:inline-flex",
-              "hover:bg-accent/90 transition-colors",
-            )}
+            href={SITE.resumePath}
+            download={SITE.resumeFileName}
+            className="border-border hover:border-text-subtle bg-bg-elev inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors"
           >
-            Let&apos;s talk
+            <ArrowDownToLine aria-hidden className="size-4" />
+            Resume
           </a>
 
           <button
@@ -87,49 +105,37 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="text-foreground inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors hover:bg-white/10 md:hidden"
+            className="border-border grid size-11 cursor-pointer place-items-center rounded-full border md:hidden"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
           </button>
         </div>
       </nav>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            key="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/10 bg-[rgba(10,22,40,0.85)] backdrop-blur-md md:hidden"
-          >
-            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
-              {NAV_LINKS.map((link) => {
-                const isActive = active === link.id;
-                return (
-                  <li key={link.id}>
-                    <a
-                      href={link.href}
-                      onClick={close}
-                      aria-current={isActive ? "true" : undefined}
-                      className={cn(
-                        "flex cursor-pointer items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-accent/10 text-accent-alt"
-                          : "text-muted-foreground hover:text-foreground hover:bg-white/5",
-                      )}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open ? (
+        <div id="mobile-menu" className="border-border bg-bg border-t md:hidden">
+          <ul className="mx-auto flex max-w-6xl flex-col px-6 py-2">
+            {NAV_LINKS.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={hrefFor(link.href)}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex min-h-12 items-center text-base transition-colors",
+                    onHome && active === link.id ? "text-brand" : "text-text-muted",
+                  )}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="border-border mx-auto max-w-6xl border-t px-6 py-4">
+            <p className="label-mono text-text-subtle mb-3">Theme</p>
+            <ThemeToggle showLabels className="flex w-full" />
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

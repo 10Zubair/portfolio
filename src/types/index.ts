@@ -1,67 +1,94 @@
-import type { ComponentType, SVGProps } from "react";
-
-export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
+export type IconName = "code" | "users" | "cap" | "pin" | "github" | "mail" | "phone";
 
 export interface NavLink {
   id: string;
   label: string;
   href: string;
-  icon: IconComponent;
 }
 
 export interface SocialLink {
   label: string;
   href: string;
-  icon: IconComponent;
+  icon: IconName;
+  /** Human-readable form shown next to the icon, e.g. the address itself. */
+  display?: string;
 }
 
 export interface Stat {
   value: string;
   label: string;
+  detail: string;
 }
 
-export interface ProjectAccent {
-  from: string;
-  via: string;
-  to: string;
-}
-
+/** A small side project, shown in the "Other work" grid. */
 export interface Project {
   slug: string;
   title: string;
+  /** The pill on the card art, e.g. "Full Stack". */
+  tag: string;
   description: string;
-  tags: string[];
-  category: string;
-  icon: IconComponent;
-  accent: ProjectAccent;
-  liveUrl?: string;
-  repoUrl?: string;
+  /** Screenshot under `public/`. Falls back to generated art when missing. */
+  image?: string;
+  /** Production URL. Omitted entirely rather than rendered as a dead button. */
+  href?: string;
+}
+
+export interface Outcome {
+  /** A headline figure, when the resume gives one. */
+  value?: string;
+  label: string;
+}
+
+/** Which schematic `CaseVisual` draws for a case study. */
+export type CaseVisualKind = "proxy" | "billing" | "shared-backend" | "extension";
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  client: string;
+  role: string;
+  period: string;
+  /** One line for cards and metadata. */
+  summary: string;
+  /** The situation that made the work necessary. */
+  problem: string;
+  built: string[];
+  outcomes: Outcome[];
+  stack: string[];
+  visual: CaseVisualKind;
+}
+
+export interface Engagement {
+  name: string;
+  period: string;
+  points: string[];
 }
 
 export interface ExperienceEntry {
-  company: string;
   role: string;
+  company: string;
+  location: string;
   start: string;
-  end: string | "Present";
-  achievements: string[];
-  location?: string;
+  end: string;
+  summary?: string;
+  engagements: Engagement[];
 }
 
-export type SkillCategory = "Frontend" | "Backend" | "DevOps" | "Tools";
+export type SkillCategory =
+  | "Languages"
+  | "Frontend"
+  | "Backend"
+  | "Databases"
+  | "Payments & Billing"
+  | "Cloud & DevOps"
+  | "AI & Integrations"
+  | "Testing & Monitoring"
+  | "Security"
+  | "Practices";
 
-export interface Skill {
-  name: string;
+export interface SkillGroup {
   category: SkillCategory;
-  icon: IconComponent;
-}
-
-export interface BlogPostMeta {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  tags: string[];
-  readingTime: string;
-  icon: IconComponent;
-  accent: ProjectAccent;
+  items: string[];
+  /** Areas the portfolio leads with get the accent treatment. */
+  highlight?: boolean;
 }
