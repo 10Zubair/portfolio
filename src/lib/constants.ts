@@ -1,36 +1,85 @@
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { Briefcase, Home, Mail, Newspaper, Sparkles, User } from "lucide-react";
+import type { NavLink, SocialLink, Stat } from "@/types";
 
-import type { NavLink, SocialLink } from "@/types";
+export const GITHUB_HANDLE = "10Zubair";
 
-export const GITHUB_HANDLE = "jerry-builds";
-
+/**
+ * Every claim here comes from the resume. Do not add metrics or technologies
+ * that are not on it.
+ *
+ * TODO: `domain` is where this will actually be hosted.
+ */
 export const SITE = {
-  name: "Jerry",
-  role: "Full-Stack Developer",
+  name: "Muhammad Zubair Akhtar",
+  shortName: "Zubair",
+  initials: "MZA",
+  role: "Senior Full Stack Engineer",
+  location: "Gujranwala, Pakistan",
+  email: "m.zubair4325@gmail.com",
+  phone: "+92 315 4325105",
+  domain: "https://muhammadzubair.dev", // TODO: real domain
+  /** The CV every download button serves (public/Muhammad_Zubair_Akhtar_Resume.pdf). */
+  resumePath: "/Muhammad_Zubair_Akhtar_Resume.pdf",
+  /** File name the browser saves it under. */
+  resumeFileName: "Muhammad_Zubair_Akhtar_Resume.pdf",
+
+  availability: "Available for remote work",
+  timezone: "UTC+5, overlaps EU business hours and US East Coast mornings",
+
+  headline: "I build SaaS platforms, payment systems and AI pipelines that run in production.",
+
+  intro:
+    "Senior Full Stack Engineer with 5 years in TypeScript, React, Next.js, Node.js and NestJS. I built a website localization platform from scratch as its sole developer and rolled it out to 6 production products, and owned subscription billing and payments on Smodin.io, an AI writing platform with 1M+ users.",
+
+  about:
+    "Senior Full Stack Engineer with 5 years of experience across React, Next.js, Node.js, NestJS and TypeScript on PostgreSQL and MongoDB, with deep hands-on experience in subscription billing and payments. Deploys and operates production systems on Google Cloud Platform, AWS, Cloudflare Workers and Docker, integrates AI services such as the Claude API, and reviews code for other engineers.",
+
   tagline:
-    "I design and ship fast, scalable web products — from pixel-perfect React frontends to the Node services behind them.",
-  bio: "I'm a Full-Stack Developer who takes products from idea to production — React frontends, design systems, Node services, and the database schemas underneath. For the last few years I've been deep in AI-powered writing tools: browser extensions used inside Google Docs and Gmail, public APIs serving millions of requests, and dashboards that turn model output into something people actually trust. I care about how software feels: micro-interactions, accessibility, and code that's a pleasure to read.",
-  email: "hello@jerry.dev",
-  domain: "https://jerry.dev",
-  resumePath: "/resume.pdf",
-  openToWork: true,
-  scrambleRoles: ["Full-Stack Developer", "React Engineer", "Product Builder"],
-  location: "Remote · UTC+5",
-  availabilityNote: "Available for new projects",
+    "Senior Full Stack Engineer: TypeScript, React and Node.js across SaaS, payments and AI integrations. 5 years shipping production systems.",
+
+  education: {
+    degree: "BS in Computer Science",
+    school: "GIFT University, Gujranwala",
+    year: "2022",
+  },
+
+  languages: "English (professional), Urdu (native)",
 } as const;
 
+/** The proof strip under the hero. Every figure is on the resume. */
+export const STATS: Stat[] = [
+  { value: "5 yrs", label: "Full stack engineering", detail: "TypeScript, React, Node.js" },
+  { value: "6", label: "Products localized", detail: "go-locale rollout in ~5 weeks" },
+  { value: "1M+", label: "Users on Smodin.io", detail: "Billing, payments and security" },
+  { value: "97%", label: "Strings refined for $2.19", detail: "Claude API post-editing run" },
+];
+
 export const NAV_LINKS: NavLink[] = [
-  { id: "hero", label: "Home", href: "#hero", icon: Home },
-  { id: "about", label: "About", href: "#about", icon: User },
-  { id: "experience", label: "Experience", href: "#experience", icon: Briefcase },
-  { id: "projects", label: "Projects", href: "#projects", icon: Sparkles },
-  { id: "blog", label: "Blog", href: "#blog", icon: Newspaper },
-  { id: "contact", label: "Contact", href: "#contact", icon: Mail },
+  { id: "work", label: "Work", href: "#work" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "capabilities", label: "Capabilities", href: "#capabilities" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "GitHub", href: `https://github.com/${GITHUB_HANDLE}`, icon: FaGithub },
-  { label: "LinkedIn", href: `https://linkedin.com/in/${GITHUB_HANDLE}`, icon: FaLinkedin },
-  { label: "Twitter", href: `https://x.com/${GITHUB_HANDLE}`, icon: FaXTwitter },
+  {
+    label: "Email",
+    href: `mailto:${SITE.email}`,
+    icon: "mail",
+    display: SITE.email,
+  },
+  {
+    label: "Phone",
+    href: `tel:${SITE.phone.replace(/\s+/g, "")}`,
+    icon: "phone",
+    display: SITE.phone,
+  },
+  {
+    label: "GitHub",
+    href: `https://github.com/${GITHUB_HANDLE}`,
+    icon: "github",
+    display: `github.com/${GITHUB_HANDLE}`,
+  },
 ];
+
+/** External links open in a new tab; mail and phone links do not. */
+export const isExternal = (href: string) => href.startsWith("http");

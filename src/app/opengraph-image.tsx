@@ -15,54 +15,34 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        padding: "80px",
-        background:
-          "radial-gradient(60rem 40rem at 50% -10%, rgba(37, 99, 235, 0.35), #0a1628 60%), #0a1628",
+        padding: "88px",
+        background: "#070b14",
+        backgroundImage:
+          "radial-gradient(900px 600px at 80% 10%, rgba(124,58,237,0.35), transparent 70%), radial-gradient(800px 500px at 10% 20%, rgba(37,99,235,0.3), transparent 70%)",
         color: "#ffffff",
         fontFamily: "sans-serif",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "16px",
-          color: "#3b82f6",
-          fontSize: "28px",
-          fontWeight: 600,
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-        }}
-      >
-        Portfolio
+      <div style={{ display: "flex", fontSize: "34px", fontWeight: 700, color: "#38bdf8" }}>
+        {SITE.initials}
       </div>
+
+      <div
+        style={{ marginTop: "28px", fontSize: "86px", fontWeight: 700, letterSpacing: "-0.03em" }}
+      >
+        {SITE.name}
+      </div>
+
+      <div style={{ marginTop: "16px", fontSize: "40px", fontWeight: 600, color: "#a78bfa" }}>
+        {SITE.role}
+      </div>
+
       <div
         style={{
           marginTop: "24px",
-          fontSize: "110px",
-          fontWeight: 800,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.05,
-        }}
-      >
-        {`${SITE.name}.`}
-      </div>
-      <div
-        style={{
-          marginTop: "16px",
-          fontSize: "44px",
-          fontWeight: 600,
-          color: "#3b82f6",
-        }}
-      >
-        {SITE.role}
-      </div>
-      <div
-        style={{
-          marginTop: "32px",
           fontSize: "26px",
           color: "#94a3b8",
-          maxWidth: "820px",
+          maxWidth: "860px",
           lineHeight: 1.5,
         }}
       >
