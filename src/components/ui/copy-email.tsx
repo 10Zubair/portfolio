@@ -28,9 +28,9 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex max-w-full items-center gap-1">
       <a href={`mailto:${email}`} className={ctaVariants({ variant: "primary" })}>
-        <Mail aria-hidden />
+        <Mail aria-hidden className="max-[359px]:hidden" />
         {email}
       </a>
       <button

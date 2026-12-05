@@ -82,7 +82,7 @@ export function CaseVisual({ kind, className }: { kind: CaseVisualKind; classNam
       role="img"
       aria-label={diagram.summary}
       className={cn(
-        "cv border-border bg-bg-elev relative overflow-hidden rounded-2xl border p-6 sm:p-8",
+        "cv border-border bg-bg-elev relative overflow-hidden rounded-2xl border p-4 sm:p-8",
         className,
       )}
     >
@@ -92,7 +92,14 @@ export function CaseVisual({ kind, className }: { kind: CaseVisualKind; classNam
           <Fragment key={i}>
             {i > 0 ? <Connector step={i * 2 - 1} /> : null}
             <div
-              className="cv-step flex w-full flex-wrap justify-center gap-2 sm:gap-3"
+              className={cn(
+                "cv-step w-full gap-2 sm:gap-3",
+                // Several nodes: an even 2-column grid on phones (an odd last
+                // node spans both), a centred row from `sm` up.
+                row.length > 1
+                  ? "grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center [&>*:last-child:nth-child(odd)]:col-span-2 [&>*:last-child:nth-child(odd)]:justify-self-center"
+                  : "flex justify-center",
+              )}
               style={{ "--step": i * 2 } as CSSProperties}
             >
               {row.map((node) => (
@@ -110,18 +117,18 @@ function NodeBox({ node }: { node: Node }) {
   return (
     <div
       className={cn(
-        "min-w-0 rounded-lg border px-3 py-2 text-center transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5",
+        "min-w-0 rounded-lg border px-2 py-2 text-center transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 sm:px-3",
         node.accent
           ? "cv-accent border-brand/50 bg-brand/10 shadow-brand/40 hover:border-brand shadow-[0_0_24px_-8px]"
           : "border-border bg-surface hover:border-text-subtle/60 hover:shadow-text/30 hover:shadow-[0_6px_16px_-10px]",
       )}
     >
-      <p className={cn("text-sm font-medium", node.accent ? "text-brand" : "text-text")}>
+      <p
+        className={cn("text-sm font-medium text-balance", node.accent ? "text-brand" : "text-text")}
+      >
         {node.label}
       </p>
-      {node.note ? (
-        <p className="text-text-subtle mt-0.5 font-mono text-[0.6875rem]">{node.note}</p>
-      ) : null}
+      {node.note ? <p className="text-text-subtle mt-0.5 font-mono text-xs">{node.note}</p> : null}
     </div>
   );
 }

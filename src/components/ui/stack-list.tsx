@@ -7,7 +7,7 @@ export function StackList({ items, className }: { items: string[]; className?: s
       {items.map((item) => (
         <li
           key={item}
-          className="border-border text-text-muted rounded-md border px-2 py-1 font-mono text-[0.6875rem]"
+          className="border-border text-text-muted rounded-md border px-2 py-1 font-mono text-xs"
         >
           {item}
         </li>
