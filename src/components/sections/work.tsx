@@ -50,14 +50,15 @@ export function Work() {
                   {featured.length > 0 ? (
                     <ul
                       aria-label="Outcomes"
-                      className="border-border mt-8 grid grid-cols-3 gap-4 border-t pt-6"
+                      className="border-border mt-8 grid gap-4 border-t pt-6 sm:grid-cols-3"
                     >
                       {featured.map((o) => (
-                        <li key={o.label}>
-                          <span className="text-brand block text-2xl font-semibold tabular-nums">
+                        <li key={o.label} className="flex items-baseline gap-4 sm:block">
+                          {/* Phones: one row per outcome. From `sm`: three columns. */}
+                          <span className="text-brand block w-20 shrink-0 text-2xl font-semibold tabular-nums sm:w-auto">
                             {o.value}
                           </span>
-                          <span className="text-text-subtle mt-1 block text-xs leading-snug">
+                          <span className="text-text-subtle block text-sm leading-snug sm:mt-1 sm:text-xs">
                             {o.label}
                           </span>
                         </li>
