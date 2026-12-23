@@ -141,22 +141,43 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "smodin-extension",
     title: "Smodin Chrome extension",
     client: "Smodin.io",
-    role: "Co-built from scratch with the team",
+    role: "One of 2 developers: editor integrations, backend and login sync",
     period: "Jul 2025 – Jun 2026",
     summary:
-      "A Manifest V3 extension that brings Smodin's AI detection and rewriting into Google Docs, Notion, Gmail and Sheets.",
+      "A Chrome extension that brings Smodin's AI detection and humanizing into the editors people already write in. Live on the Chrome Web Store with 1K users and a 5.0 rating from 24 ratings.",
     problem:
-      "Bring Smodin's AI detection and rewriting into the tools people already write in, rather than only the Smodin web app.",
+      "People had to leave their document and open the Smodin web app to check or rewrite text. The extension needed to work inside each editor, but every editor is built differently: some use a simple text field, while others put the content inside iframes.",
+    challenge:
+      "Reading text from Notion and Microsoft Word Online and putting the new version back in. These needed their own handling because the editors are structured differently.",
     built: [
-      "Co-built the extension from scratch with the team on Chrome Manifest V3.",
-      "AI detection and rewriting inside Google Docs, Notion, Gmail and Sheets.",
-      "A side panel and keyboard shortcuts so the tools work without leaving the page.",
+      "Editor integrations that read the user's selected text and insert the result, covering both simple text editors and iframe-based ones.",
+      "The detect and humanize flow: select text, choose an action, and see either the AI percentage or the humanized version. Users can detect first and then humanize, or humanize first and then check the result.",
+      "Login sync with the Smodin web app: signing in or out on the web does the same in the extension.",
+      "The backend, API calls and plan handling behind the extension.",
+      "Bug fixes across the extension.",
     ],
     outcomes: [
-      { value: "4", label: "writing surfaces supported: Google Docs, Notion, Gmail and Sheets" },
+      { value: "1K", label: "users on the Chrome Web Store" },
+      { value: "5.0", label: "rating from 24 ratings" },
     ],
-    stack: ["Chrome Extensions (Manifest V3)"],
+    stack: ["React", "TypeScript", "Plasmo", "Chrome Extensions (Manifest V3)"],
     visual: "extension",
+    screenshots: [
+      {
+        src: "/work/smodin-extension/screenshot-1.png",
+        alt: "Smodin Chrome extension screenshot 1",
+      },
+      {
+        src: "/work/smodin-extension/screenshot-2.png",
+        alt: "Smodin Chrome extension screenshot 2",
+      },
+      {
+        src: "/work/smodin-extension/screenshot-3.png",
+        alt: "Smodin Chrome extension screenshot 3",
+      },
+    ],
+    // TODO: add the Chrome Web Store URL. The button is hidden until this is set.
+    // link: { label: "View on Chrome Web Store", href: "" },
   },
 ];
 
