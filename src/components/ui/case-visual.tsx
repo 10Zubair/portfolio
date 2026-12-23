@@ -49,15 +49,16 @@ const DIAGRAMS: Record<CaseVisualKind, Diagram> = {
       [{ label: "Accounts", note: "Firestore · MongoDB" }],
     ],
   },
-  "shared-backend": {
+  conversion: {
     summary:
-      "Architecture: FollowOtter, FollowSpy and Recent Follow share one Supabase Edge Functions backend with per-product purchase hooks and one admin panel.",
+      "Payment and conversion path: ad landing pages lead to PaymentKit checkout inside results pages; purchase webhooks with retries feed Google Ads conversion tracking and server-side Whop conversions.",
     rows: [
-      [{ label: "FollowOtter" }, { label: "FollowSpy" }, { label: "Recent Follow" }],
-      [{ label: "Shared Edge Functions", note: "Deno · TypeScript", accent: true }],
+      [{ label: "Ad landing pages", note: "Google Ads" }],
+      [{ label: "PaymentKit checkout", note: "inside results pages", accent: true }],
+      [{ label: "Purchase webhooks", note: "per-product hooks · retries" }],
       [
-        { label: "PostgreSQL", note: "isolated per product" },
-        { label: "Admin panel", note: "every product" },
+        { label: "Google Ads", note: "conversion tracking" },
+        { label: "Whop", note: "server-side conversions" },
       ],
     ],
   },

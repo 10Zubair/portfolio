@@ -99,18 +99,18 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "social-analytics-saas",
-    title: "Consumer social analytics SaaS",
+    title: "Consumer social analytics products",
     client: "FollowOtter · FollowSpy · Recent Follow",
     role: "Full stack engineer",
     period: "2026",
     summary:
-      "Launched FollowOtter in about a week and rebuilt a shared Supabase backend that serves several consumer products.",
+      "Launched FollowOtter in about a week, then built the payment, conversion and backend features behind FollowOtter, FollowSpy and Recent Follow.",
     problem:
-      "Several closely related consumer products each needed checkout, conversions, email and admin tooling, and duplicating that per product would not scale.",
+      "Three consumer products needed fast launches, a dependable checkout and conversion path, lifecycle email and admin tooling, and a safe way to release backend changes to production.",
     built: [
-      "Launched FollowOtter, built on the FollowSpy codebase, to live production (rebrand, production Supabase setup, secrets, first deploy), then moved it onto the FollowSpy backend so both share one codebase.",
+      "Launched FollowOtter to live production in about a week: rebrand, production Supabase setup, secrets and first deploy.",
       "The payment and conversion path: PaymentKit checkout inside results pages, purchase webhook retries, ad landing pages, Google Ads conversion tracking and server-side Whop conversions.",
-      "A reworked shared Supabase Edge Functions backend (Deno, TypeScript, PostgreSQL) with per-product purchase hooks, email, Customer.io, alerts and webhooks, one admin panel for every product, and access isolated between products.",
+      "Extended the Supabase Edge Functions backend (Deno, TypeScript, PostgreSQL) behind these products with per-product purchase hooks, email, Customer.io, alerts and webhooks, admin panel tooling, and access isolated between products.",
       "Sentry error tracking on Edge Functions, plus a GitHub Actions workflow that deploys any labelled pull request to staging and verifies the update.",
       "SEO static pre-rendering for Recent Follow with Puppeteer in Docker, deployed by GitHub Actions to staging and production.",
     ],
@@ -139,7 +139,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Puppeteer",
       "GitHub Actions",
     ],
-    visual: "shared-backend",
+    visual: "conversion",
   },
   {
     slug: "smodin-extension",
