@@ -1,0 +1,6 @@
+# Every change requires review from the repository owner.
+# Enforced when the `main` ruleset has "Require review from Code Owners" enabled.
+* @10Zubair
+
+# Protect the files that define the protection itself.
+/.github/ @10Zubair

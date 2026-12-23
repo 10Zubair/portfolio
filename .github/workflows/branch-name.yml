@@ -1,0 +1,32 @@
+# Required status check for `main`: PR source branches must follow the
+# naming convention. The job name `branch-name` is what the ruleset requires.
+name: Branch name
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  branch-name:
+    name: branch-name
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check branch naming convention
+        env:
+          # Passed via env, never interpolated into the script, so a crafted
+          # branch name cannot inject shell commands.
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          pattern='^(feature|fix|chore|hotfix|docs)/[a-z0-9][a-z0-9._-]*$|^dependabot/'
+          if [[ "$HEAD_REF" =~ $pattern ]]; then
+            echo "Branch name OK: $HEAD_REF"
+          else
+            echo "::error::Branch '$HEAD_REF' does not match the naming convention."
+            echo "Use one of: feature/<description>, fix/<description>, chore/<description>, hotfix/<description>, docs/<description>"
+            echo "(lowercase letters, digits, '.', '_' and '-' only)"
+            exit 1
+          fi
