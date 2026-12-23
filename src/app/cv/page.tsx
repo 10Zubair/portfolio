@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { SITE, SOCIAL_LINKS, STATS } from "@/lib/constants";
 import { EXPERIENCE } from "@/lib/data/experience";
 import { CASE_STUDIES } from "@/lib/data/case-studies";
-import { SKILL_GROUPS } from "@/lib/data/skills";
+import { CV_SKILL_GROUPS } from "@/lib/data/skills";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -97,7 +97,7 @@ export default function CvPage() {
 
       <CvSection title="Technical skills">
         <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-          {SKILL_GROUPS.map((group) => (
+          {CV_SKILL_GROUPS.map((group) => (
             <div key={group.category} className="flex gap-3 text-xs">
               <dt className="text-brand w-28 shrink-0 font-semibold">{group.category}</dt>
               <dd className="text-text-muted">{group.items.join(", ")}</dd>
