@@ -13,6 +13,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "HTML5",
       "CSS3",
       "Chrome Extensions (Manifest V3)",
+      "Plasmo",
     ],
   },
   {

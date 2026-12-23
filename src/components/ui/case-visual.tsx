@@ -64,11 +64,17 @@ const DIAGRAMS: Record<CaseVisualKind, Diagram> = {
   },
   extension: {
     summary:
-      "Extension: AI detection and rewriting from Smodin reach Google Docs, Notion, Gmail and Sheets through a Manifest V3 side panel.",
+      "Flow: the extension reads the selected text from a simple or iframe-based editor, runs detect or humanize, and shows the AI percentage or inserts the humanized version back into the editor.",
     rows: [
-      [{ label: "Docs" }, { label: "Notion" }, { label: "Gmail" }, { label: "Sheets" }],
-      [{ label: "Side panel", note: "Manifest V3 · shortcuts", accent: true }],
-      [{ label: "AI detection & rewriting", note: "Smodin" }],
+      [
+        { label: "Simple editors", note: "text fields" },
+        { label: "Iframe editors", note: "Notion · Word Online" },
+      ],
+      [{ label: "Editor integration", note: "read selection · insert result", accent: true }],
+      [
+        { label: "Detect", note: "AI percentage" },
+        { label: "Humanize", note: "rewritten text" },
+      ],
     ],
   },
 };

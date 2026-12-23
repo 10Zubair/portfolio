@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { AssetImage } from "@/components/ui/asset-image";
 import { CaseVisual } from "@/components/ui/case-visual";
 import { ctaVariants } from "@/components/ui/cta";
 import { Reveal } from "@/components/ui/reveal";
 import { StackList } from "@/components/ui/stack-list";
 import { CASE_STUDIES, getCaseStudy } from "@/lib/data/case-studies";
+import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -67,6 +69,18 @@ export default async function CaseStudyPage({ params }: Props) {
           {study.summary}
         </p>
 
+        {study.link ? (
+          <a
+            href={study.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(ctaVariants({ variant: "secondary" }), "mt-8")}
+          >
+            {study.link.label}
+            <ArrowUpRight aria-hidden />
+          </a>
+        ) : null}
+
         <dl className="border-border bg-border mt-12 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-3">
           {[
             ["Context", study.client],
@@ -81,6 +95,32 @@ export default async function CaseStudyPage({ params }: Props) {
         </dl>
       </header>
 
+      {study.screenshots?.length ? (
+        <div className="mx-auto max-w-6xl px-6 pb-16">
+          <Reveal
+            as="ul"
+            aria-label="Screenshots"
+            className={cn(
+              "grid gap-4",
+              study.screenshots.length === 2 && "sm:grid-cols-2",
+              study.screenshots.length >= 3 && "sm:grid-cols-3",
+            )}
+          >
+            {study.screenshots.map((shot, i) => (
+              <li key={shot.src}>
+                <AssetImage
+                  src={shot.src}
+                  alt={shot.alt}
+                  label={`Screenshot ${i + 1}`}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="border-border aspect-[16/10] rounded-xl border"
+                />
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      ) : null}
+
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <CaseVisual kind={study.visual} className="py-10 sm:py-14" />
@@ -93,6 +133,14 @@ export default async function CaseStudyPage({ params }: Props) {
             {study.problem}
           </p>
         </CaseSection>
+
+        {study.challenge ? (
+          <CaseSection title="The hardest part">
+            <p className="text-text max-w-[62ch] text-lg leading-relaxed text-pretty">
+              {study.challenge}
+            </p>
+          </CaseSection>
+        ) : null}
 
         <CaseSection title="What I built">
           <ol className="space-y-5">

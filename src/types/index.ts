@@ -52,10 +52,16 @@ export interface CaseStudy {
   summary: string;
   /** The situation that made the work necessary. */
   problem: string;
+  /** The hardest part of the work, when there is one worth calling out. */
+  challenge?: string;
   built: string[];
   outcomes: Outcome[];
   stack: string[];
   visual: CaseVisualKind;
+  /** Up to 3 screenshots under `public/`, shown near the top of the case study. */
+  screenshots?: { src: string; alt: string }[];
+  /** External link (store page, live site), shown as a button in the case-study header. */
+  link?: { label: string; href: string };
 }
 
 export interface Engagement {
