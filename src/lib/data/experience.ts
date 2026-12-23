@@ -32,11 +32,12 @@ export const EXPERIENCE: ExperienceEntry[] = [
         ],
       },
       {
-        name: "Consumer Social Analytics SaaS: FollowOtter, FollowSpy, Recent Follow",
+        name: "Consumer Social Analytics Products: FollowOtter, FollowSpy, Recent Follow",
         period: "2026",
         points: [
           "Launched FollowOtter to production in about one week.",
           "Built the payment and conversion path: PaymentKit checkout, webhook retries, ad landing pages, Google Ads and Whop conversions.",
+          "Extended the Supabase Edge Functions backend with per-product purchase hooks, Customer.io email, alerts and webhooks, and added Sentry error tracking.",
           "Launched the Spanish version of FollowOtter, fixing 20+ QA bugs, and added purchase analytics by language.",
         ],
       },
