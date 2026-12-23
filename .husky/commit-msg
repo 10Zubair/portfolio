@@ -1,0 +1,2 @@
+# Strip AI co-author trailers and "Generated with Claude Code" footers from commit messages.
+perl -i -ne 'print unless /^co-authored-by:.*(anthropic|claude)/i || /Generated with \[?Claude Code/i' "$1"
