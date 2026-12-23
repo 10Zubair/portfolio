@@ -63,7 +63,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "Billing ran across Stripe, Chargebee, PaymentKit and PayPal at once, and defects in that path showed up directly as wrong charges, missing accounts and misreported revenue.",
     built: [
-      "Fixed a billing defect that charged customers without creating their accounts, and repaired the affected accounts in Firestore and MongoDB from a 33-subscription action table.",
+      "Fixed a billing defect that charged customers without creating their accounts, and repaired the affected accounts in Firestore and MongoDB.",
       "Implemented Stripe 3D Secure for Chargebee checkout and saved-card in-app charges (reactivation, seats, credits, API add-ons), and upgraded the Stripe API version behind Chargebee after verifying payments across Chargebee and PaymentKit.",
       "Built admin TOTP two-factor authentication across 3 services (NestJS, Express, Next.js) with encrypted secrets, one-time backup codes and a recovery script.",
       "Built a refund report across Stripe, Chargebee, PaymentKit and PayPal, and fixed a checkout identity mismatch between the signed-in session and the buyer's typed email, including across browser tabs.",
@@ -71,17 +71,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Tightened API security: removed an unauthenticated module, hid retired and internal endpoints from Swagger docs, blocked disposable email domains at checkout, and resolved IAM and CORS failures on production Cloud Functions.",
     ],
     outcomes: [
-      {
-        value: "33",
-        label:
-          "subscriptions in the action table used to repair accounts charged without being created",
-      },
       { value: "100x", label: "revenue overstatement in HUF and IDR corrected and backfilled" },
       {
         value: "3",
         label: "services secured with admin TOTP two-factor authentication, released to production",
       },
       { value: "4", label: "payment providers covered by a single refund report" },
+      { label: "Repaired accounts for customers who had been charged but never set up" },
     ],
     stack: [
       "Stripe",
