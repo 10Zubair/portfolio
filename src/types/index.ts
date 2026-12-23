@@ -40,7 +40,7 @@ export interface Outcome {
 }
 
 /** Which schematic `CaseVisual` draws for a case study. */
-export type CaseVisualKind = "proxy" | "billing" | "shared-backend" | "extension";
+export type CaseVisualKind = "proxy" | "billing" | "conversion" | "extension";
 
 export interface CaseStudy {
   slug: string;
