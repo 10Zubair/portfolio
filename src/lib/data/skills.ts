@@ -1,7 +1,10 @@
 import type { SkillGroup } from "@/types";
 
-/** Mirrors the resume's Technical Skills section exactly. */
-export const SKILL_GROUPS: SkillGroup[] = [
+/**
+ * The full Technical Skills list from the resume, used on the /cv page.
+ * The home page shows the shorter CAPABILITY_GROUPS below instead.
+ */
+export const CV_SKILL_GROUPS: SkillGroup[] = [
   { category: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "SQL"] },
   {
     category: "Frontend",
@@ -89,4 +92,25 @@ export const SKILL_GROUPS: SkillGroup[] = [
     category: "Practices",
     items: ["Git", "GitHub", "Bitbucket", "Agile and Scrum", "Code review", "Mentoring"],
   },
+];
+
+/** The trimmed list shown in the home page Capabilities section, in display order. */
+export const CAPABILITY_GROUPS: SkillGroup[] = [
+  {
+    category: "Payments & Billing",
+    highlight: true,
+    items: ["Stripe", "Chargebee", "PayPal", "PaymentKit", "Subscription billing"],
+  },
+  { category: "AI & Integrations", highlight: true, items: ["Claude API", "DeepL"] },
+  {
+    category: "Frontend",
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Chrome extensions (Plasmo)"],
+  },
+  { category: "Backend", items: ["Node.js", "NestJS", "Express", "REST APIs"] },
+  { category: "Databases", items: ["PostgreSQL", "MongoDB", "Supabase", "Redis"] },
+  {
+    category: "Cloud & DevOps",
+    items: ["AWS", "GCP", "Cloudflare Workers", "Docker", "GitHub Actions"],
+  },
+  { category: "Testing & Monitoring", items: ["Jest", "Playwright", "Sentry"] },
 ];

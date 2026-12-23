@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SITE } from "@/lib/constants";
-import { SKILL_GROUPS } from "@/lib/data/skills";
+import { CAPABILITY_GROUPS } from "@/lib/data/skills";
 import { cn } from "@/lib/utils";
 
 export function Capabilities() {
@@ -15,16 +15,19 @@ export function Capabilities() {
           description="TypeScript end to end, from React frontends to NestJS and edge backends, with particular depth in payments and AI integration."
         />
 
-        <ul className="border-border bg-border mt-16 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group, i) => (
+        <ul className="border-border bg-border mt-16 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-6">
+          {CAPABILITY_GROUPS.map((group, i) => (
             <Reveal
               as="li"
               key={group.category}
               delay={(i % 3) * 40}
               className={cn(
                 "bg-bg p-6",
-                // The 10th card would sit alone; let it span the row on large screens.
-                i === SKILL_GROUPS.length - 1 && "sm:col-span-2 lg:col-span-3",
+                // Desktop rows of 2 / 3 / 2 on a 6-column grid: the two highlighted
+                // groups lead, so 7 groups fill every cell.
+                i < 2 || i >= 5 ? "lg:col-span-3" : "lg:col-span-2",
+                // Two columns: the 7th card would sit alone, so it spans the row.
+                i === CAPABILITY_GROUPS.length - 1 && "sm:col-span-2",
               )}
             >
               <h3
